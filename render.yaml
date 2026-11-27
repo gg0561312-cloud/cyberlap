@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cyberlab-site
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars: [{key: MODE, value: site}]
+  - type: web
+    name: cyberlab-training
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars: [{key: MODE, value: lab}]
